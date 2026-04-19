@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>WholesalePro - Review Order</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-surface-variant": "#424752",
+                    "on-primary-fixed-variant": "#00468b",
+                    "surface-container-high": "#e7e8e9",
+                    "secondary-fixed": "#d7e3f8",
+                    "primary-container": "#005fb8",
+                    "tertiary-container": "#2f6d01",
+                    "on-surface": "#191c1d",
+                    "on-tertiary": "#ffffff",
+                    "secondary": "#535f70",
+                    "on-primary-container": "#cadcff",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-dim": "#d9dadb",
+                    "inverse-primary": "#a8c8ff",
+                    "error-container": "#ffdad6",
+                    "inverse-surface": "#2e3132",
+                    "surface-tint": "#005db5",
+                    "primary-fixed-dim": "#a8c8ff",
+                    "on-error": "#ffffff",
+                    "surface-container-highest": "#e1e3e4",
+                    "on-secondary": "#ffffff",
+                    "on-primary-fixed": "#001b3d",
+                    "surface": "#f8f9fa",
+                    "surface-container": "#edeeef",
+                    "on-primary": "#ffffff",
+                    "on-background": "#191c1d",
+                    "outline": "#727783",
+                    "on-tertiary-fixed": "#092100",
+                    "tertiary-fixed": "#aef681",
+                    "tertiary": "#225200",
+                    "error": "#ba1a1a",
+                    "inverse-on-surface": "#f0f1f2",
+                    "primary-fixed": "#d6e3ff",
+                    "surface-variant": "#e1e3e4",
+                    "surface-container-low": "#f3f4f5",
+                    "on-secondary-fixed-variant": "#3c4858",
+                    "surface-bright": "#f8f9fa",
+                    "on-secondary-fixed": "#101c2b",
+                    "background": "#f8f9fa",
+                    "on-error-container": "#93000a",
+                    "on-tertiary-fixed-variant": "#215100",
+                    "secondary-fixed-dim": "#bbc7db",
+                    "tertiary-fixed-dim": "#93d968",
+                    "secondary-container": "#d7e3f8",
+                    "primary": "#00488d",
+                    "on-secondary-container": "#596576",
+                    "outline-variant": "#c2c6d4",
+                    "on-tertiary-container": "#a6ed7a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Inter"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface antialiased mb-24">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-[#f8f9fa] dark:bg-slate-950 flex justify-between items-center px-6 h-16 w-full">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-surface-container-highest">
+<img alt="User Profile" data-alt="close up professional portrait of a business procurement manager in a modern office setting with soft natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDkXgXY7ZvEMLe4KZ8FWSkJz5bNu-E73IJVpSv4UlHh0nohef0EDcJ-l5lYpmJIaFkcTEj02jpOwBvdxAtrZn8g6DAVC4Ry7_IFk-pBWXrWnxi193HqrqMdZoilVCAxZuTUIvo_9W_D0ayH3zqK4ArAhDD5cS1RzxFYYW0yF1wJDwoHqeNvd5hxxr4AnW9yM6k_6jCIkNgH_xWdmLT1bo1mZn-Fw9wY18lhkXkmjclxrMK4_x8huVXwxfgkvx2qcYTFUx12cSJ9faY"/>
+</div>
+<h1 class="font-inter text-[#191c1d] dark:text-slate-100 tracking-tight text-xl font-bold">WholesalePro</h1>
+</div>
+<button class="material-symbols-outlined text-[#005FB8] dark:text-blue-400 p-2 hover:bg-[#edeeef] dark:hover:bg-slate-800 transition-colors rounded-full active:scale-95 duration-150">
+            notifications
+        </button>
+</header>
+<main class="pt-24 px-4 max-w-5xl mx-auto space-y-6">
+<!-- Editorial Headline -->
+<section class="space-y-1">
+<p class="text-primary font-medium tracking-wider text-xs uppercase">Review Order</p>
+<h2 class="text-3xl font-extrabold tracking-tight text-on-surface">Digital Queue</h2>
+</section>
+<!-- Order Items: Tonal Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Item Card 1 -->
+<div class="bg-surface-container-lowest rounded-xl p-4 flex flex-col justify-between transition-all hover:bg-white hover:shadow-xl hover:shadow-on-surface/5">
+<div class="flex gap-4 mb-4">
+<div class="w-20 h-20 bg-surface-container rounded-lg overflow-hidden flex-shrink-0">
+<img alt="Product" class="w-full h-full object-cover" data-alt="professional product photography of organic whole bean coffee in premium minimalist matte black packaging on a clean white surface" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDB8XtW3lhUMdmkWLCSodQMUeLjl_Lcij_nclguBhy2anPQMpjGvCKdsaCyKzXiTe2BzCTNZW7NHD0whsJ--jyJPRolytDxoIZWzm1cIvCRWXTv-JhxnhHLrOyfKyzsTCHMSUAiak92AClhfLQJGeaGNdPN_5dTrofSbPxs8GhqfAW191NBVbl6A5FCJvycQeeIixHQpzX8SBxN0WWqZKnDzN5CnAibNaMKsrttgwY64P-jKGvljyrAfPrXj-j7-YY-ZuZXs4EKEa4"/>
+</div>
+<div class="flex flex-col justify-center">
+<h3 class="text-on-surface font-semibold text-lg leading-tight">Artisan Roast Premium</h3>
+<p class="text-on-surface-variant text-sm">SKU: CF-992-B</p>
+<p class="text-primary font-bold mt-1">$142.50 <span class="text-xs font-normal text-outline">/ case</span></p>
+</div>
+</div>
+<div class="flex items-center justify-between bg-surface-container-low rounded-full px-2 py-1.5">
+<button class="w-8 h-8 rounded-full flex items-center justify-center bg-white text-primary hover:bg-primary hover:text-on-primary transition-colors active:scale-90">
+<span class="material-symbols-outlined text-sm">remove</span>
+</button>
+<span class="font-bold text-on-surface px-4">12</span>
+<button class="w-8 h-8 rounded-full flex items-center justify-center bg-white text-primary hover:bg-primary hover:text-on-primary transition-colors active:scale-90">
+<span class="material-symbols-outlined text-sm">add</span>
+</button>
+</div>
+</div>
+<!-- Item Card 2 -->
+<div class="bg-surface-container-lowest rounded-xl p-4 flex flex-col justify-between transition-all hover:bg-white hover:shadow-xl hover:shadow-on-surface/5">
+<div class="flex gap-4 mb-4">
+<div class="w-20 h-20 bg-surface-container rounded-lg overflow-hidden flex-shrink-0">
+<img alt="Product" class="w-full h-full object-cover" data-alt="high-end minimalist glass bottle of extra virgin olive oil with gold cap on a polished stone surface with dramatic lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCfVgZJcrB33GQmcY4iCbk8zj_zimmn3e0-_hHeLQ3uTMD8T7P98DrHN7EBjRwFqNzQxeOjfl11yRw645rQAYhX4t44z2xvJLq7EXyZV94cmeSThKWHXDbcHEY5tDmGmQw-tk1awm-J44PbGHLRk2Ib458dIxm_8K9yfbVDj-nmrPq-Q_xeJDE0kij63lpAdFHKorTtvyZ2_w5Xv_zJO140BMbVGmfhfmILq9QxMAZrkiyonQq4P1OOmyYhc6sfLxiDDYIuJQ15lAw"/>
+</div>
+<div class="flex flex-col justify-center">
+<h3 class="text-on-surface font-semibold text-lg leading-tight">Sicilian Extra Virgin</h3>
+<p class="text-on-surface-variant text-sm">SKU: OIL-004-S</p>
+<p class="text-primary font-bold mt-1">$210.00 <span class="text-xs font-normal text-outline">/ case</span></p>
+</div>
+</div>
+<div class="flex items-center justify-between bg-surface-container-low rounded-full px-2 py-1.5">
+<button class="w-8 h-8 rounded-full flex items-center justify-center bg-white text-primary hover:bg-primary hover:text-on-primary transition-colors active:scale-90">
+<span class="material-symbols-outlined text-sm">remove</span>
+</button>
+<span class="font-bold text-on-surface px-4">04</span>
+<button class="w-8 h-8 rounded-full flex items-center justify-center bg-white text-primary hover:bg-primary hover:text-on-primary transition-colors active:scale-90">
+<span class="material-symbols-outlined text-sm">add</span>
+</button>
+</div>
+</div>
+<!-- Item Card 3 -->
+<div class="bg-surface-container-lowest rounded-xl p-4 flex flex-col justify-between transition-all hover:bg-white hover:shadow-xl hover:shadow-on-surface/5">
+<div class="flex gap-4 mb-4">
+<div class="w-20 h-20 bg-surface-container rounded-lg overflow-hidden flex-shrink-0">
+<img alt="Product" class="w-full h-full object-cover" data-alt="macro photograph of artisanal hand-harvested sea salt crystals in a wooden bowl with soft ambient light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCepqF8FtAn7Tgk6xgZr8tpuB-jQnUgT22LeLKuM5iFlA6VOM2E0MXbuSVaeHDsj0gvyergiJ9imaYj3Ad9KCeKWC3cnCDorLTPBBIlZOCP94L4pKkGfiyr5LoeX78lZ-N8rpmkzSpscVpLjLKO6HrcG3_eZb7o3E42BeaGaceql8BSYq4w3-iqMAMRgNNFFZ1RBlImOVvADit_US5edKWIVXQ1z6XNyAKmlr3j_4a6iSGR_J-aIe030JOtmb1oB64LiCTUY5i-_dI"/>
+</div>
+<div class="flex flex-col justify-center">
+<h3 class="text-on-surface font-semibold text-lg leading-tight">Maldon Flake Sea Salt</h3>
+<p class="text-on-surface-variant text-sm">SKU: SLT-118-M</p>
+<p class="text-primary font-bold mt-1">$85.00 <span class="text-xs font-normal text-outline">/ case</span></p>
+</div>
+</div>
+<div class="flex items-center justify-between bg-surface-container-low rounded-full px-2 py-1.5">
+<button class="w-8 h-8 rounded-full flex items-center justify-center bg-white text-primary hover:bg-primary hover:text-on-primary transition-colors active:scale-90">
+<span class="material-symbols-outlined text-sm">remove</span>
+</button>
+<span class="font-bold text-on-surface px-4">08</span>
+<button class="w-8 h-8 rounded-full flex items-center justify-center bg-white text-primary hover:bg-primary hover:text-on-primary transition-colors active:scale-90">
+<span class="material-symbols-outlined text-sm">add</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Summary Section: Layered Glass -->
+<section class="mt-12 bg-surface-container p-8 rounded-3xl relative overflow-hidden">
+<div class="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-12">
+<div class="space-y-4">
+<h4 class="text-lg font-bold text-on-surface">Order Logistics</h4>
+<div class="space-y-3">
+<div class="flex items-center gap-3 bg-surface-container-lowest/50 p-3 rounded-xl">
+<span class="material-symbols-outlined text-primary">local_shipping</span>
+<div class="flex flex-col">
+<span class="text-xs text-outline uppercase tracking-wider font-semibold">Delivery Window</span>
+<span class="text-sm font-medium">Tomorrow, Oct 24 • 8:00 AM - 12:00 PM</span>
+</div>
+</div>
+<div class="flex items-center gap-3 bg-surface-container-lowest/50 p-3 rounded-xl">
+<span class="material-symbols-outlined text-primary">location_on</span>
+<div class="flex flex-col">
+<span class="text-xs text-outline uppercase tracking-wider font-semibold">Shipping Address</span>
+<span class="text-sm font-medium">Main Distribution Center • Dock 4B</span>
+</div>
+</div>
+</div>
+</div>
+<div class="space-y-4">
+<h4 class="text-lg font-bold text-on-surface">Financial Summary</h4>
+<div class="space-y-2">
+<div class="flex justify-between text-on-surface-variant">
+<span>Subtotal (24 Items)</span>
+<span class="font-medium">$3,230.00</span>
+</div>
+<div class="flex justify-between text-on-surface-variant">
+<span>Platform Fee</span>
+<span class="font-medium">$12.50</span>
+</div>
+<div class="flex justify-between text-on-surface-variant">
+<span>Tax (Est.)</span>
+<span class="font-medium">$145.45</span>
+</div>
+<div class="pt-4 mt-2 flex justify-between border-t border-outline-variant/30">
+<span class="text-xl font-bold text-on-surface">Order Total</span>
+<span class="text-2xl font-black text-primary tracking-tight">$3,387.95</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Action Bar (Fixed Footer) -->
+<div class="fixed bottom-0 left-0 right-0 bg-white dark:bg-slate-900 shadow-[0_-4px_24px_rgba(25,28,29,0.06)] z-50">
+<div class="max-w-5xl mx-auto flex items-center justify-between px-6 h-20">
+<div class="hidden md:flex flex-col">
+<span class="text-[10px] font-medium uppercase tracking-wider text-outline">Total Est.</span>
+<span class="text-xl font-black text-on-surface">$3,387.95</span>
+</div>
+<button class="w-full md:w-auto px-12 h-12 bg-gradient-to-br from-primary to-primary-container text-on-primary rounded-full font-bold text-base flex items-center justify-center gap-2 transition-transform active:scale-95 shadow-lg shadow-primary/20">
+                Confirm Order
+                <span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+<!-- Shared Component BottomNavBar for Mobile -->
+<nav class="md:hidden flex justify-around items-center w-full h-20 px-2 pb-safe bg-white dark:bg-slate-900 border-t border-[#c2c6d4]/20">
+<div class="flex flex-col items-center justify-center text-[#727783] dark:text-slate-400 px-4 py-1.5 hover:text-[#005FB8] active:scale-90 transition-transform">
+<span class="material-symbols-outlined">grid_view</span>
+<span class="text-[10px] font-medium uppercase tracking-wider font-inter">Catalog</span>
+</div>
+<div class="flex flex-col items-center justify-center text-[#727783] dark:text-slate-400 px-4 py-1.5 hover:text-[#005FB8] active:scale-90 transition-transform">
+<span class="material-symbols-outlined">shopping_bag</span>
+<span class="text-[10px] font-medium uppercase tracking-wider font-inter">Orders</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-[#d7e3f8] dark:bg-blue-900/40 text-[#00488d] dark:text-blue-100 rounded-xl px-4 py-1.5 active:scale-90 transition-transform">
+<span class="material-symbols-outlined">table_rows</span>
+<span class="text-[10px] font-medium uppercase tracking-wider font-inter">Queue</span>
+</div>
+<div class="flex flex-col items-center justify-center text-[#727783] dark:text-slate-400 px-4 py-1.5 hover:text-[#005FB8] active:scale-90 transition-transform">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="text-[10px] font-medium uppercase tracking-wider font-inter">Inventory</span>
+</div>
+<div class="flex flex-col items-center justify-center text-[#727783] dark:text-slate-400 px-4 py-1.5 hover:text-[#005FB8] active:scale-90 transition-transform">
+<span class="material-symbols-outlined">analytics</span>
+<span class="text-[10px] font-medium uppercase tracking-wider font-inter">Reports</span>
+</div>
+</nav>
+</div>
+</body></html>

@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>WholesalePro | Inventory Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-surface-variant": "#424752",
+                    "on-primary-fixed-variant": "#00468b",
+                    "surface-container-high": "#e7e8e9",
+                    "secondary-fixed": "#d7e3f8",
+                    "primary-container": "#005fb8",
+                    "tertiary-container": "#2f6d01",
+                    "on-surface": "#191c1d",
+                    "on-tertiary": "#ffffff",
+                    "secondary": "#535f70",
+                    "on-primary-container": "#cadcff",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-dim": "#d9dadb",
+                    "inverse-primary": "#a8c8ff",
+                    "error-container": "#ffdad6",
+                    "inverse-surface": "#2e3132",
+                    "surface-tint": "#005db5",
+                    "primary-fixed-dim": "#a8c8ff",
+                    "on-error": "#ffffff",
+                    "surface-container-highest": "#e1e3e4",
+                    "on-secondary": "#ffffff",
+                    "on-primary-fixed": "#001b3d",
+                    "surface": "#f8f9fa",
+                    "surface-container": "#edeeef",
+                    "on-primary": "#ffffff",
+                    "on-background": "#191c1d",
+                    "outline": "#727783",
+                    "on-tertiary-fixed": "#092100",
+                    "tertiary-fixed": "#aef681",
+                    "tertiary": "#225200",
+                    "error": "#ba1a1a",
+                    "inverse-on-surface": "#f0f1f2",
+                    "primary-fixed": "#d6e3ff",
+                    "surface-variant": "#e1e3e4",
+                    "surface-container-low": "#f3f4f5",
+                    "on-secondary-fixed-variant": "#3c4858",
+                    "surface-bright": "#f8f9fa",
+                    "on-secondary-fixed": "#101c2b",
+                    "background": "#f8f9fa",
+                    "on-error-container": "#93000a",
+                    "on-tertiary-fixed-variant": "#215100",
+                    "secondary-fixed-dim": "#bbc7db",
+                    "tertiary-fixed-dim": "#93d968",
+                    "secondary-container": "#d7e3f8",
+                    "primary": "#00488d",
+                    "on-secondary-container": "#596576",
+                    "outline-variant": "#c2c6d4",
+                    "on-tertiary-container": "#a6ed7a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Inter"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #e1e3e4; border-radius: 10px; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface custom-scrollbar min-h-screen pb-24 md:pb-0">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-[#f8f9fa] dark:bg-slate-950 flex justify-between items-center px-6 h-16 w-full">
+<div class="flex items-center gap-4">
+<div class="h-8 w-8 rounded-full bg-secondary-fixed flex items-center justify-center overflow-hidden">
+<img alt="user profile picture" class="w-full h-full object-cover" data-alt="professional headshot of a warehouse manager in a clean office environment, soft daylight, sharp focus" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBfgE4WCxovIldp2YH3ubxvqBBxuC6s2U4RfBiTR1Ucp4ihTD1uRT_dDBkxjTvwQbQPxmErFR0vj7w4xVTu58T4Q3iFYnQKq3ItdK5dHlpPGlPai9IZicksQ7gvtwSd5bHLSz-1cQ253aoxcHmHgXvaGs1BPXBvlbImWB47v5YU4zEZkm3KU_jmcy9VxKQYXET4h5I1Vk3pu-bw0Q1LGR0ZpCVMR3COjsVrbLs7p3e-LRr1zsjpoQBdHBRGNABNF1coGrqTYSPXRyY"/>
+</div>
+<h1 class="text-xl font-bold text-[#191c1d] dark:text-slate-100 font-inter tracking-tight">WholesalePro</h1>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 text-[#727783] hover:bg-[#edeeef] dark:hover:bg-slate-800 transition-colors active:scale-95 duration-150 rounded-full">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+</button>
+<button class="p-2 text-[#727783] hover:bg-[#edeeef] dark:hover:bg-slate-800 transition-colors active:scale-95 duration-150 rounded-full">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-24 px-4 md:px-8 max-w-7xl mx-auto pb-12">
+<!-- Search and Filter Bar -->
+<section class="mb-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div class="flex-1 max-w-2xl relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline" data-icon="search">search</span>
+<input class="w-full pl-12 pr-4 py-3 bg-surface-container-highest border-none rounded-xl focus:ring-2 focus:ring-primary text-on-surface placeholder:text-outline transition-all" placeholder="Search inventory by name, ID, or category..." type="text"/>
+</div>
+<div class="flex gap-2">
+<button class="flex items-center gap-2 px-4 py-3 bg-surface-container-lowest text-on-surface font-medium rounded-xl hover:bg-surface-container transition-colors outline outline-1 outline-outline-variant/20">
+<span class="material-symbols-outlined" data-icon="filter_list">filter_list</span>
+<span>Filter</span>
+</button>
+<button class="flex items-center gap-2 px-4 py-3 bg-surface-container-lowest text-on-surface font-medium rounded-xl hover:bg-surface-container transition-colors outline outline-1 outline-outline-variant/20">
+<span class="material-symbols-outlined" data-icon="download">download</span>
+<span>Export</span>
+</button>
+</div>
+</section>
+<!-- Inventory List / Tonal Card Architecture -->
+<section class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm outline outline-1 outline-outline-variant/10">
+<div class="overflow-x-auto">
+<table class="w-full border-collapse">
+<thead>
+<tr class="bg-surface-container-high text-left">
+<th class="px-6 py-4 text-[10px] font-medium uppercase tracking-wider text-on-surface-variant font-inter">ID</th>
+<th class="px-6 py-4 text-[10px] font-medium uppercase tracking-wider text-on-surface-variant font-inter">Name</th>
+<th class="px-6 py-4 text-[10px] font-medium uppercase tracking-wider text-on-surface-variant font-inter">Category</th>
+<th class="px-6 py-4 text-[10px] font-medium uppercase tracking-wider text-on-surface-variant font-inter text-right">Price</th>
+<th class="px-6 py-4 text-[10px] font-medium uppercase tracking-wider text-on-surface-variant font-inter">Stock Status</th>
+<th class="px-6 py-4 text-[10px] font-medium uppercase tracking-wider text-on-surface-variant font-inter text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/10">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-6 py-4 text-sm font-medium text-outline">#WP-9021</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-surface-container rounded-lg overflow-hidden shrink-0">
+<img alt="Industrial Compressor" class="w-full h-full object-cover" data-alt="high-end industrial air compressor, metallic finish, professional photography, clean studio background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDPEeN10jMDTdhCLQ7zyprpt2-NnCY1LfDPSsKeMrkfyn3EdrY6vfUMsz5VjcDBl5i_v-hCkTzHGj4CCKM3ffoJzMGegqG3B5LvKfSRlCj7KTTKttf0UW6iaBQfMcufKb_HXy1-8RRcg-O_W0lXudzRVczLYAUBGhXVK3R8hQd6uP3pQY0e6hOpGShfwIZWvsy87bRQKUUjwnSvnw8_Uck1NUMj0S_4T4K4lSYvxiASceRaWRZ2k-ECzMsd3PpkwfbaaPO9zOI4R6M"/>
+</div>
+<span class="font-semibold text-on-surface">Industrial Air Compressor V2</span>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-on-surface-variant">Heavy Machinery</td>
+<td class="px-6 py-4 text-sm font-semibold text-right">$1,240.00</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-tertiary-container text-on-tertiary-container">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary mr-1.5"></span>
+                                    In Stock (42)
+                                </span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2">
+<button class="p-2 hover:text-primary transition-colors"><span class="material-symbols-outlined text-[20px]" data-icon="edit">edit</span></button>
+<button class="p-2 hover:text-error transition-colors"><span class="material-symbols-outlined text-[20px]" data-icon="delete">delete</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-6 py-4 text-sm font-medium text-outline">#WP-8812</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-surface-container rounded-lg overflow-hidden shrink-0">
+<img alt="Precision Drills" class="w-full h-full object-cover" data-alt="set of professional titanium drill bits, organized in a sleek case, macro shot, industrial lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDWPfYyd5MQnnIW3Cx2IutQVf59dozUPfIUGvI39Ifn8kXB43aBKuukcIWJHTNUH9yo_lrXM_x9jxefNzOyVc5y7_6d4dAU7uAjDZlD6AT8b3nEGqXfoO0LsDVoMVjBMoTbU9M1sAENVBl591MOIYXZZmR7omN1jDIb6BXSCaYkJ8FisASiTZ4oEW_erhnpCzFmz_0aHfk_YSTEYYVkNNWX8rhSg3jqc3Ve90QJn4--vNN4mr_aLFssjRk8KylG9yu-OksQ6YQCNEY"/>
+</div>
+<span class="font-semibold text-on-surface">Titanium Drill Bit Set (12pc)</span>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-on-surface-variant">Tools &amp; Hardware</td>
+<td class="px-6 py-4 text-sm font-semibold text-right">$89.99</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-error-container text-on-error-container">
+<span class="w-1.5 h-1.5 rounded-full bg-error mr-1.5"></span>
+                                    Low Stock (3)
+                                </span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2">
+<button class="p-2 hover:text-primary transition-colors"><span class="material-symbols-outlined text-[20px]" data-icon="edit">edit</span></button>
+<button class="p-2 hover:text-error transition-colors"><span class="material-symbols-outlined text-[20px]" data-icon="delete">delete</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-6 py-4 text-sm font-medium text-outline">#WP-7654</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-surface-container rounded-lg overflow-hidden shrink-0">
+<img alt="Safety Goggles" class="w-full h-full object-cover" data-alt="modern protective safety goggles with anti-fog coating, clean white background, commercial lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBsP4ENuCAXtVOK6Ko7104y-zHe_L3lFne3Xkl0K3dzacJsQHH3W_fWjFRnfPdsq35YzZ887bD5hl7Js8-GZaO58XU-Svb4kg8It1FeDMfYqy9dv6sQfL6b9QsvDz069b7NHY5GqHm8Lwpnb1T8wz1Czw4BYSZ8bUs7S_BpVduH0OS79Q9XMmtRs9-17kFNNStLn5xJB7mB2uTzCh8p3W0dd3MJIR0M0CXTejxnMUaRuGSPJiP-vk-SYoGrckpymObF8j7f7Nzz3Tk"/>
+</div>
+<span class="font-semibold text-on-surface">Pro-Shield Safety Goggles</span>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-on-surface-variant">Safety Equipment</td>
+<td class="px-6 py-4 text-sm font-semibold text-right">$24.50</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-secondary-container text-on-secondary-container">
+<span class="w-1.5 h-1.5 rounded-full bg-primary mr-1.5"></span>
+                                    On Queue (120)
+                                </span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2">
+<button class="p-2 hover:text-primary transition-colors"><span class="material-symbols-outlined text-[20px]" data-icon="edit">edit</span></button>
+<button class="p-2 hover:text-error transition-colors"><span class="material-symbols-outlined text-[20px]" data-icon="delete">delete</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-6 py-4 text-sm font-medium text-outline">#WP-5432</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-surface-container rounded-lg overflow-hidden shrink-0">
+<img alt="Welding Mask" class="w-full h-full object-cover" data-alt="sleek professional auto-darkening welding helmet, matte black finish, high contrast lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCXya2LfZnSHPlBfxxDdUm-F5-KQm19lIEnZ0vwjkxhkmNN4roJjTK1G6xOpjT86zd1NMqyHk-QXhf8JRAkxFcQQreZ3hIdQus3BrpLwBlViUf0McLrBwjidHZ5DvUVJRo6m8wn9Z_Oz0YNIU2ye0P2hmAQe13xMHahJPd1T8K7PLhuneDFn2eHR0iI88FIrmDd47SKKrry4xTs2C6G23gVT62KT-t_8xc9NS_lJTieSlOLarFqps1pN4H7mSoLec1vyaEir0rr-rs"/>
+</div>
+<span class="font-semibold text-on-surface">Auto-Darkening Welding Helmet</span>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-on-surface-variant">Safety Equipment</td>
+<td class="px-6 py-4 text-sm font-semibold text-right">$285.00</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-tertiary-container text-on-tertiary-container">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary mr-1.5"></span>
+                                    In Stock (18)
+                                </span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2">
+<button class="p-2 hover:text-primary transition-colors"><span class="material-symbols-outlined text-[20px]" data-icon="edit">edit</span></button>
+<button class="p-2 hover:text-error transition-colors"><span class="material-symbols-outlined text-[20px]" data-icon="delete">delete</span></button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="px-6 py-4 bg-surface-container-low flex justify-between items-center text-sm">
+<span class="text-on-surface-variant">Showing 1 to 4 of 1,240 items</span>
+<div class="flex items-center gap-4">
+<button class="text-primary font-semibold hover:opacity-80">Previous</button>
+<div class="flex gap-1">
+<span class="w-8 h-8 flex items-center justify-center bg-primary text-on-primary rounded-lg">1</span>
+<span class="w-8 h-8 flex items-center justify-center hover:bg-surface-container rounded-lg cursor-pointer">2</span>
+<span class="w-8 h-8 flex items-center justify-center hover:bg-surface-container rounded-lg cursor-pointer">3</span>
+</div>
+<button class="text-primary font-semibold hover:opacity-80">Next</button>
+</div>
+</div>
+</section>
+</main>
+<!-- Floating Action Button -->
+<button class="fixed bottom-24 md:bottom-8 right-8 z-50 w-14 h-14 bg-gradient-to-br from-primary to-primary-container text-on-primary rounded-full shadow-[0_4px_24px_rgba(25,28,29,0.15)] flex items-center justify-center active:scale-95 transition-transform duration-200 group">
+<span class="material-symbols-outlined text-[28px]" data-icon="add">add</span>
+<span class="absolute right-full mr-4 bg-inverse-surface text-inverse-on-surface text-xs px-3 py-1.5 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">Add New Product</span>
+</button>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 w-full z-50 rounded-t-2xl border-t border-[#c2c6d4]/20 bg-white dark:bg-slate-900 flex justify-around items-center w-full h-20 px-2 pb-safe shadow-[0_-4px_24px_rgba(25,28,29,0.06)]">
+<a class="flex flex-col items-center justify-center text-[#727783] dark:text-slate-400 px-4 py-1.5 hover:text-[#005FB8] active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="grid_view">grid_view</span>
+<span class="text-[10px] font-medium uppercase tracking-wider font-inter">Catalog</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#727783] dark:text-slate-400 px-4 py-1.5 hover:text-[#005FB8] active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="shopping_bag">shopping_bag</span>
+<span class="text-[10px] font-medium uppercase tracking-wider font-inter">Orders</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#727783] dark:text-slate-400 px-4 py-1.5 hover:text-[#005FB8] active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="Table_Rows">table_rows</span>
+<span class="text-[10px] font-medium uppercase tracking-wider font-inter">Queue</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-[#d7e3f8] dark:bg-blue-900/40 text-[#00488d] dark:text-blue-100 rounded-xl px-4 py-1.5 active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2" style="font-variation-settings: 'FILL' 1;">inventory_2</span>
+<span class="text-[10px] font-medium uppercase tracking-wider font-inter">Inventory</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#727783] dark:text-slate-400 px-4 py-1.5 hover:text-[#005FB8] active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="text-[10px] font-medium uppercase tracking-wider font-inter">Reports</span>
+</a>
+</nav>
+<!-- Desktop Navigation Cluster (TopAppBar extension logic) -->
+<div class="hidden md:flex fixed left-0 top-16 bottom-0 w-20 bg-surface-container flex-col items-center py-8 gap-6 z-40">
+<button class="p-3 text-outline hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="grid_view">grid_view</span>
+</button>
+<button class="p-3 text-outline hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="shopping_bag">shopping_bag</span>
+</button>
+<button class="p-3 text-outline hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="Table_Rows">table_rows</span>
+</button>
+<button class="p-3 bg-secondary-container text-primary rounded-xl">
+<span class="material-symbols-outlined" data-icon="inventory_2" style="font-variation-settings: 'FILL' 1;">inventory_2</span>
+</button>
+<button class="p-3 text-outline hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+</button>
+<div class="mt-auto">
+<button class="p-3 text-outline hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+</div>
+</div>
+</body></html>

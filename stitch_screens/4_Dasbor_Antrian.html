@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>WholesalePro | Cashier Queue Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-surface-variant": "#424752",
+                      "on-primary-fixed-variant": "#00468b",
+                      "surface-container-high": "#e7e8e9",
+                      "secondary-fixed": "#d7e3f8",
+                      "primary-container": "#005fb8",
+                      "tertiary-container": "#2f6d01",
+                      "on-surface": "#191c1d",
+                      "on-tertiary": "#ffffff",
+                      "secondary": "#535f70",
+                      "on-primary-container": "#cadcff",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-dim": "#d9dadb",
+                      "inverse-primary": "#a8c8ff",
+                      "error-container": "#ffdad6",
+                      "inverse-surface": "#2e3132",
+                      "surface-tint": "#005db5",
+                      "primary-fixed-dim": "#a8c8ff",
+                      "on-error": "#ffffff",
+                      "surface-container-highest": "#e1e3e4",
+                      "on-secondary": "#ffffff",
+                      "on-primary-fixed": "#001b3d",
+                      "surface": "#f8f9fa",
+                      "surface-container": "#edeeef",
+                      "on-primary": "#ffffff",
+                      "on-background": "#191c1d",
+                      "outline": "#727783",
+                      "on-tertiary-fixed": "#092100",
+                      "tertiary-fixed": "#aef681",
+                      "tertiary": "#225200",
+                      "error": "#ba1a1a",
+                      "inverse-on-surface": "#f0f1f2",
+                      "primary-fixed": "#d6e3ff",
+                      "surface-variant": "#e1e3e4",
+                      "surface-container-low": "#f3f4f5",
+                      "on-secondary-fixed-variant": "#3c4858",
+                      "surface-bright": "#f8f9fa",
+                      "on-secondary-fixed": "#101c2b",
+                      "background": "#f8f9fa",
+                      "on-error-container": "#93000a",
+                      "on-tertiary-fixed-variant": "#215100",
+                      "secondary-fixed-dim": "#bbc7db",
+                      "tertiary-fixed-dim": "#93d968",
+                      "secondary-container": "#d7e3f8",
+                      "primary": "#00488d",
+                      "on-secondary-container": "#596576",
+                      "outline-variant": "#c2c6d4",
+                      "on-tertiary-container": "#a6ed7a"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "fontFamily": {
+                      "headline": ["Inter"],
+                      "body": ["Inter"],
+                      "label": ["Inter"]
+              }
+            },
+          }
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-[#f8f9fa] dark:bg-slate-950 flex justify-between items-center px-6 h-16 w-full">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center overflow-hidden">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="professional male corporate portrait with a neutral background, soft studio lighting, high-end editorial style" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBi7SON38l6UgkVZ-obyNUFVaTGJCbIiGDo-tK1lmiGj03FRpU0krZf_3Vwwg8P3pAsBKt6FLMC49xpH7aBBRkP_McIbJKYJe_Z7LA2SxDDZtJHYTmORoZS9nVxETGkqjZVQyKOHWMZ3aHr0WwXFEF4X44PEJDiVSFazR5tJwVFXbkTJv0NmqhNBDPda78FmOJe0pi69ieq0J8oZgDtAUHtjM06TtLUXgWWD1sy--JIpCrDiXYOztCVPvQEb5uN7nZLKqMPdWfpTKA"/>
+</div>
+<h1 class="font-inter text-[#191c1d] dark:text-slate-100 tracking-tight text-xl font-bold">WholesalePro</h1>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 rounded-full hover:bg-[#edeeef] dark:hover:bg-slate-800 transition-colors active:scale-95 duration-150 text-[#727783]">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</div>
+</header>
+<main class="pt-24 px-6 max-w-7xl mx-auto">
+<!-- Header Section -->
+<div class="mb-8">
+<h2 class="text-3xl font-extrabold tracking-tight text-on-surface mb-2">Queue Management</h2>
+<p class="text-on-surface-variant font-medium">Sorted by Estimated Work Period (Min-Heap Priority)</p>
+</div>
+<!-- Bento Grid for Queue -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Priority Order (The Root of Min-Heap) -->
+<div class="md:col-span-2 space-y-6">
+<div class="bg-surface-container-lowest rounded-xl p-6 relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4">
+<span class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-secondary-container text-on-secondary-fixed-variant text-xs font-bold uppercase tracking-widest">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">priority_high</span>
+                            Top Priority
+                        </span>
+</div>
+<div class="flex items-start justify-between mb-8">
+<div>
+<span class="text-primary font-bold text-sm tracking-widest uppercase">Order #ORD-8821</span>
+<h3 class="text-4xl font-black text-on-surface mt-1">Jonathan Harker</h3>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4 mb-8">
+<div class="bg-surface-container-low rounded-lg p-4">
+<span class="text-[10px] uppercase tracking-wider text-outline font-bold">Estimated Work Period</span>
+<div class="flex items-center gap-2 mt-1">
+<span class="material-symbols-outlined text-primary">timer</span>
+<span class="text-2xl font-bold text-on-surface">1.2 min</span>
+</div>
+</div>
+<div class="bg-surface-container-low rounded-lg p-4">
+<span class="text-[10px] uppercase tracking-wider text-outline font-bold">Arrival Time</span>
+<div class="flex items-center gap-2 mt-1 text-on-surface-variant">
+<span class="material-symbols-outlined">schedule</span>
+<span class="text-lg font-semibold">14:02:45</span>
+</div>
+</div>
+</div>
+<button class="w-full py-4 bg-gradient-to-br from-primary to-primary-container text-white font-bold rounded-xl active:scale-95 transition-transform duration-150 flex items-center justify-center gap-2 shadow-lg shadow-primary/20">
+<span>START PROCESSING</span>
+<span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+<!-- Next in Queue List -->
+<div class="space-y-4">
+<h4 class="text-sm font-bold uppercase tracking-widest text-outline px-2">Next in Queue</h4>
+<!-- Order Card 2 -->
+<div class="bg-surface-container-lowest rounded-xl p-4 flex items-center justify-between group hover:bg-surface-container transition-colors cursor-pointer">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center text-primary font-bold text-lg">2</div>
+<div>
+<h5 class="font-bold text-on-surface text-lg">Mina Murray</h5>
+<span class="text-xs font-medium text-outline">#ORD-8825 • Arr. 14:05:10</span>
+</div>
+</div>
+<div class="text-right">
+<div class="text-xl font-bold text-on-surface">2.8 min</div>
+<span class="text-[10px] font-black text-tertiary uppercase tracking-tighter">EWP Ranking #2</span>
+</div>
+</div>
+<!-- Order Card 3 -->
+<div class="bg-surface-container-lowest rounded-xl p-4 flex items-center justify-between group hover:bg-surface-container transition-colors cursor-pointer">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center text-primary font-bold text-lg">3</div>
+<div>
+<h5 class="font-bold text-on-surface text-lg">Arthur Holmwood</h5>
+<span class="text-xs font-medium text-outline">#ORD-8822 • Arr. 14:03:15</span>
+</div>
+</div>
+<div class="text-right">
+<div class="text-xl font-bold text-on-surface">3.5 min</div>
+<span class="text-[10px] font-black text-tertiary uppercase tracking-tighter">EWP Ranking #3</span>
+</div>
+</div>
+<!-- Order Card 4 -->
+<div class="bg-surface-container-lowest rounded-xl p-4 flex items-center justify-between group hover:bg-surface-container transition-colors cursor-pointer">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center text-primary font-bold text-lg">4</div>
+<div>
+<h5 class="font-bold text-on-surface text-lg">Quincey Morris</h5>
+<span class="text-xs font-medium text-outline">#ORD-8829 • Arr. 14:08:22</span>
+</div>
+</div>
+<div class="text-right">
+<div class="text-xl font-bold text-on-surface">5.1 min</div>
+<span class="text-[10px] font-black text-tertiary uppercase tracking-tighter">EWP Ranking #4</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Stats & Insights Column -->
+<div class="space-y-6">
+<!-- Queue Metrics -->
+<div class="bg-inverse-surface text-inverse-on-surface rounded-xl p-6">
+<h4 class="text-xs font-black uppercase tracking-widest opacity-60 mb-4">Queue Analytics</h4>
+<div class="space-y-6">
+<div>
+<span class="block text-2xl font-bold">4.2 min</span>
+<span class="text-xs opacity-80">Avg. Wait Time Today</span>
+</div>
+<div class="h-1 bg-white/10 rounded-full overflow-hidden">
+<div class="h-full bg-primary-container w-[65%]"></div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div>
+<span class="block text-lg font-bold">12</span>
+<span class="text-[10px] opacity-60 uppercase">Orders in Queue</span>
+</div>
+<div>
+<span class="block text-lg font-bold">84%</span>
+<span class="text-[10px] opacity-60 uppercase">Efficiency Rate</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Min-Heap Visualization (Simplified Logic Map) -->
+<div class="bg-surface-container-high rounded-xl p-6">
+<h4 class="text-[10px] font-black uppercase tracking-widest text-outline mb-4">Heap Strategy Logic</h4>
+<div class="space-y-4">
+<div class="flex items-start gap-3">
+<div class="p-2 rounded-lg bg-surface-container-lowest">
+<span class="material-symbols-outlined text-primary text-sm">psychology</span>
+</div>
+<p class="text-xs leading-relaxed text-on-surface-variant">Orders are sorted by <strong>EWP (Estimated Work Period)</strong>. Shortest tasks move to the root for maximum throughput.</p>
+</div>
+<div class="flex items-center justify-center p-8">
+<div class="relative">
+<div class="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center font-bold shadow-lg z-10 relative">1.2</div>
+<div class="absolute -bottom-6 -left-8 w-8 h-8 rounded-full bg-surface-container-lowest text-on-surface flex items-center justify-center text-[10px] font-bold border border-outline-variant">2.8</div>
+<div class="absolute -bottom-6 -right-8 w-8 h-8 rounded-full bg-surface-container-lowest text-on-surface flex items-center justify-center text-[10px] font-bold border border-outline-variant">3.5</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Employee Status Section -->
+<section class="mt-12 mb-20">
+<div class="flex items-center justify-between mb-6 px-2">
+<h3 class="text-xl font-bold tracking-tight text-on-surface">Employee Live Status</h3>
+<span class="flex items-center gap-1.5 text-xs font-semibold text-tertiary">
+<span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span>
+                    Live Sync Active
+                </span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+<!-- Pegawai 1 -->
+<div class="bg-surface-container-lowest rounded-xl p-4 flex items-center gap-4 group">
+<div class="w-12 h-12 rounded-full bg-tertiary-container/20 flex items-center justify-center text-tertiary relative">
+<span class="material-symbols-outlined">person</span>
+<div class="absolute bottom-0 right-0 w-3 h-3 bg-tertiary border-2 border-surface-container-lowest rounded-full"></div>
+</div>
+<div>
+<h5 class="text-sm font-bold text-on-surface">Pegawai 1</h5>
+<div class="inline-flex items-center px-2 py-0.5 rounded bg-tertiary-container text-[10px] font-black text-tertiary uppercase tracking-tighter mt-0.5">Idle</div>
+</div>
+</div>
+<!-- Pegawai 2 -->
+<div class="bg-surface-container-lowest rounded-xl p-4 flex items-center gap-4 group border-2 border-primary/10">
+<div class="w-12 h-12 rounded-full bg-primary-container/20 flex items-center justify-center text-primary relative">
+<span class="material-symbols-outlined">person</span>
+<div class="absolute bottom-0 right-0 w-3 h-3 bg-primary border-2 border-surface-container-lowest rounded-full animate-pulse"></div>
+</div>
+<div>
+<h5 class="text-sm font-bold text-on-surface">Pegawai 2</h5>
+<div class="inline-flex items-center px-2 py-0.5 rounded bg-secondary-container text-[10px] font-black text-on-secondary-fixed-variant uppercase tracking-tighter mt-0.5">Busy</div>
+</div>
+</div>
+<!-- Pegawai 3 -->
+<div class="bg-surface-container-lowest rounded-xl p-4 flex items-center gap-4 group opacity-75">
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center text-outline relative">
+<span class="material-symbols-outlined">person_off</span>
+</div>
+<div>
+<h5 class="text-sm font-bold text-on-surface">Pegawai 3</h5>
+<div class="inline-flex items-center px-2 py-0.5 rounded bg-surface-container-high text-[10px] font-black text-outline uppercase tracking-tighter mt-0.5">On Break</div>
+</div>
+</div>
+<!-- Pegawai 4 -->
+<div class="bg-surface-container-lowest rounded-xl p-4 flex items-center gap-4 group border-2 border-primary/10">
+<div class="w-12 h-12 rounded-full bg-primary-container/20 flex items-center justify-center text-primary relative">
+<span class="material-symbols-outlined">person</span>
+<div class="absolute bottom-0 right-0 w-3 h-3 bg-primary border-2 border-surface-container-lowest rounded-full animate-pulse"></div>
+</div>
+<div>
+<h5 class="text-sm font-bold text-on-surface">Pegawai 4</h5>
+<div class="inline-flex items-center px-2 py-0.5 rounded bg-secondary-container text-[10px] font-black text-on-secondary-fixed-variant uppercase tracking-tighter mt-0.5">Busy</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 rounded-t-2xl bg-white dark:bg-slate-900 shadow-[0_-4px_24px_rgba(25,28,29,0.06)] h-20 px-2 pb-safe flex justify-around items-center">
+<a class="flex flex-col items-center justify-center text-[#727783] dark:text-slate-400 px-4 py-1.5 hover:text-[#005FB8] dark:hover:text-blue-300 active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="grid_view">grid_view</span>
+<span class="text-[10px] font-medium uppercase tracking-wider font-inter">Catalog</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#727783] dark:text-slate-400 px-4 py-1.5 hover:text-[#005FB8] dark:hover:text-blue-300 active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="shopping_bag">shopping_bag</span>
+<span class="text-[10px] font-medium uppercase tracking-wider font-inter">Orders</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-[#d7e3f8] dark:bg-blue-900/40 text-[#00488d] dark:text-blue-100 rounded-xl px-4 py-1.5 active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="Table_Rows">table_rows</span>
+<span class="text-[10px] font-medium uppercase tracking-wider font-inter">Queue</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#727783] dark:text-slate-400 px-4 py-1.5 hover:text-[#005FB8] dark:hover:text-blue-300 active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="text-[10px] font-medium uppercase tracking-wider font-inter">Inventory</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#727783] dark:text-slate-400 px-4 py-1.5 hover:text-[#005FB8] dark:hover:text-blue-300 active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="text-[10px] font-medium uppercase tracking-wider font-inter">Reports</span>
+</a>
+</nav>
+</body></html>

@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>WholesalePro - Product Catalog</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-surface-variant": "#424752",
+                    "on-primary-fixed-variant": "#00468b",
+                    "surface-container-high": "#e7e8e9",
+                    "secondary-fixed": "#d7e3f8",
+                    "primary-container": "#005fb8",
+                    "tertiary-container": "#2f6d01",
+                    "on-surface": "#191c1d",
+                    "on-tertiary": "#ffffff",
+                    "secondary": "#535f70",
+                    "on-primary-container": "#cadcff",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-dim": "#d9dadb",
+                    "inverse-primary": "#a8c8ff",
+                    "error-container": "#ffdad6",
+                    "inverse-surface": "#2e3132",
+                    "surface-tint": "#005db5",
+                    "primary-fixed-dim": "#a8c8ff",
+                    "on-error": "#ffffff",
+                    "surface-container-highest": "#e1e3e4",
+                    "on-secondary": "#ffffff",
+                    "on-primary-fixed": "#001b3d",
+                    "surface": "#f8f9fa",
+                    "surface-container": "#edeeef",
+                    "on-primary": "#ffffff",
+                    "on-background": "#191c1d",
+                    "outline": "#727783",
+                    "on-tertiary-fixed": "#092100",
+                    "tertiary-fixed": "#aef681",
+                    "tertiary": "#225200",
+                    "error": "#ba1a1a",
+                    "inverse-on-surface": "#f0f1f2",
+                    "primary-fixed": "#d6e3ff",
+                    "surface-variant": "#e1e3e4",
+                    "surface-container-low": "#f3f4f5",
+                    "on-secondary-fixed-variant": "#3c4858",
+                    "surface-bright": "#f8f9fa",
+                    "on-secondary-fixed": "#101c2b",
+                    "background": "#f8f9fa",
+                    "on-error-container": "#93000a",
+                    "on-tertiary-fixed-variant": "#215100",
+                    "secondary-fixed-dim": "#bbc7db",
+                    "tertiary-fixed-dim": "#93d968",
+                    "secondary-container": "#d7e3f8",
+                    "primary": "#00488d",
+                    "on-secondary-container": "#596576",
+                    "outline-variant": "#c2c6d4",
+                    "on-tertiary-container": "#a6ed7a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Inter"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface selection:bg-primary-container selection:text-on-primary-fixed">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-[#f8f9fa] dark:bg-slate-950 flex justify-between items-center px-6 h-16 w-full">
+<div class="flex items-center gap-4">
+<img alt="User Profile" class="w-8 h-8 rounded-full object-cover" data-alt="professional headshot of a smiling man in a business casual outfit with a neutral studio background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCBmEVGUdxKzbyRyFktNMC3j9TG6Bs44D-OlDBVH48iUE54mTbl9Fn7XON4XiEDZH2Yo2-LUH0zi-2VJAb2VNtF9tKRmrGEQB6BUhe9_CTwtLwmJbpbEKdw7aN4BoO0kLLa5QRsQdkgqrFFSDEYT7fIzWtDmilDxzBXMx6zNNxRy7tMiRD9s78EUqqTaZaVboc_ZYjmHn4DCb_qHiIJ0r5dA4EA6ci278fTygZv4WNTW53J1-igTPtoR1aZI5n-j8y3gbFtInraomY"/>
+<h1 class="text-xl font-bold text-[#191c1d] dark:text-slate-100 tracking-tight">WholesalePro</h1>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 rounded-full hover:bg-[#edeeef] dark:hover:bg-slate-800 transition-colors active:scale-95 duration-150 text-[#727783]">
+<span class="material-symbols-outlined">search</span>
+</button>
+<button class="p-2 rounded-full hover:bg-[#edeeef] dark:hover:bg-slate-800 transition-colors active:scale-95 duration-150 text-[#727783]">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+</div>
+</header>
+<main class="pt-20 pb-28 px-6 max-w-7xl mx-auto">
+<!-- Search & Discovery Section -->
+<section class="mb-8">
+<div class="relative group max-w-2xl mx-auto mb-6">
+<div class="absolute inset-y-0 left-4 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-outline">search</span>
+</div>
+<input class="w-full bg-surface-container-highest border-none rounded-xl py-4 pl-12 pr-4 focus:ring-2 focus:ring-primary text-on-surface placeholder:text-outline transition-all" placeholder="Search wholesale items..." type="text"/>
+</div>
+<!-- Category Chips -->
+<div class="flex gap-3 overflow-x-auto hide-scrollbar pb-2">
+<button class="flex-shrink-0 px-6 py-2.5 rounded-full bg-primary-container text-on-primary font-semibold text-sm transition-all shadow-sm">All Items</button>
+<button class="flex-shrink-0 px-6 py-2.5 rounded-full bg-surface-container text-on-surface-variant hover:bg-surface-container-high font-medium text-sm transition-all">Jajanan</button>
+<button class="flex-shrink-0 px-6 py-2.5 rounded-full bg-surface-container text-on-surface-variant hover:bg-surface-container-high font-medium text-sm transition-all">Dapur</button>
+<button class="flex-shrink-0 px-6 py-2.5 rounded-full bg-surface-container text-on-surface-variant hover:bg-surface-container-high font-medium text-sm transition-all">Rokok</button>
+<button class="flex-shrink-0 px-6 py-2.5 rounded-full bg-surface-container text-on-surface-variant hover:bg-surface-container-high font-medium text-sm transition-all">Minuman</button>
+<button class="flex-shrink-0 px-6 py-2.5 rounded-full bg-surface-container text-on-surface-variant hover:bg-surface-container-high font-medium text-sm transition-all">Peralatan Mandi</button>
+</div>
+</section>
+<!-- Product Grid -->
+<section class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 lg:gap-6">
+<!-- Product Card 1 -->
+<div class="group bg-surface-container-lowest rounded-xl overflow-hidden hover:shadow-lg transition-all duration-300">
+<div class="relative aspect-square overflow-hidden bg-surface-container">
+<img alt="Product" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="professional studio shot of diverse colorful snack packages arranged neatly on a clean white surface with bright lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC5VFpEpn6SwC9h5VBScunk6_-mMRVOcue7K1cTJvDfG9MO4YpuPdZy3y4i0b3HH98jA8alstzgNf2oxKTWn0yKBWz2QWDhm5Jf-wXOd7SKCkxPzyXOjsPhm_GMNm8TvpBbuq9D--O-BZixtoBv5tVh6EOjYWRYmYCqBGN1tR3pdrafqT0KlL5dsEyJ0ArsJWbln7f2Hun0H4KERmp4MFBTVUUoNkHsG3Nny1UIAKbGR52H5BawPsWbQoq6Wp19HKSk-8e4Wft53Ps"/>
+<div class="absolute top-2 right-2">
+<span class="bg-tertiary-container text-on-tertiary px-2 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wider">In Stock</span>
+</div>
+</div>
+<div class="p-4">
+<p class="text-outline text-xs font-label uppercase tracking-widest mb-1">Jajanan</p>
+<h3 class="text-on-surface font-semibold text-sm line-clamp-2 mb-2 h-10">Premium Chocolate Cookies Pack 250g</h3>
+<div class="flex flex-col gap-1">
+<p class="text-primary font-extrabold text-lg">Rp 24.500</p>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[14px] text-tertiary">inventory_2</span>
+<p class="text-on-surface-variant text-[11px] font-medium">Stok: <span class="text-on-surface font-bold">24</span></p>
+</div>
+</div>
+</div>
+<div class="px-4 pb-4">
+<button class="w-full bg-primary text-white py-2 rounded-lg text-sm font-semibold hover:bg-primary-container transition-colors active:scale-95">Add to Order</button>
+</div>
+</div>
+<!-- Product Card 2 -->
+<div class="group bg-surface-container-lowest rounded-xl overflow-hidden hover:shadow-lg transition-all duration-300">
+<div class="relative aspect-square overflow-hidden bg-surface-container">
+<img alt="Product" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="collection of organic kitchen spices and staples in glass jars on a wooden kitchen counter with natural warm sunlight" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCIzTulOQ0kbJbg3UNhGuiMszrGFO3102omsfutPSHGOkC4vEOox9GABhvJeEHZBEdlqRftuFGeDrzza7gsXK8ZHU4HJUoOYu6hcEd1G2LGf__pW-gn6unTAESfTgUePMHXvQLb4NDokdEIrFqAIwwSeO4vLFIHdq_YNgtBO1GAC9woYg-49xAwbiG6ngR2U78ELxP8d6YTcltpXfXZyqlkY_wXzDi0WdRbqE2bdkYKSl_ulWf1Bk-PFgP5Tjul9F6_fjDA9wy_Y4g"/>
+<div class="absolute top-2 right-2">
+<span class="bg-tertiary-container text-on-tertiary px-2 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wider">In Stock</span>
+</div>
+</div>
+<div class="p-4">
+<p class="text-outline text-xs font-label uppercase tracking-widest mb-1">Dapur</p>
+<h3 class="text-on-surface font-semibold text-sm line-clamp-2 mb-2 h-10">Premium Palm Cooking Oil 2L</h3>
+<div class="flex flex-col gap-1">
+<p class="text-primary font-extrabold text-lg">Rp 38.200</p>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[14px] text-tertiary">inventory_2</span>
+<p class="text-on-surface-variant text-[11px] font-medium">Stok: <span class="text-on-surface font-bold">112</span></p>
+</div>
+</div>
+</div>
+<div class="px-4 pb-4">
+<button class="w-full bg-primary text-white py-2 rounded-lg text-sm font-semibold hover:bg-primary-container transition-colors active:scale-95">Add to Order</button>
+</div>
+</div>
+<!-- Product Card 3 -->
+<div class="group bg-surface-container-lowest rounded-xl overflow-hidden hover:shadow-lg transition-all duration-300">
+<div class="relative aspect-square overflow-hidden bg-surface-container">
+<img alt="Product" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="assorted cigarette packs arranged symmetrically on a retail display shelf with neon lighting reflections" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZsCVNUyD-lPRKcbrLxOLQEMseTTpXLVeYLabIgtt1UX7yMVxrO33oPHdAcHk2jepsbEdA87NtvyWAzmUoylM8SiOI8eA4QzL5b_lyk3uw2GyH1hFw0r6_Dqwi7JnSMOGTT1-zk4Ny43kjm9pLiIzpPo4fZlZkUVp9EEkiocd5YdmfNls9L1aJRjrF90a9XRCXI_t9ECCEQx167lQ0hivEry4ispusNzOcSXeY7exSejre8oGKF1k8mCeC3P7Szb2IdFyv-GyfZhc"/>
+<div class="absolute top-2 right-2">
+<span class="bg-error-container text-error px-2 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wider">Low Stock</span>
+</div>
+</div>
+<div class="p-4">
+<p class="text-outline text-xs font-label uppercase tracking-widest mb-1">Rokok</p>
+<h3 class="text-on-surface font-semibold text-sm line-clamp-2 mb-2 h-10">Marlboro Red 20s - Carton</h3>
+<div class="flex flex-col gap-1">
+<p class="text-primary font-extrabold text-lg">Rp 325.000</p>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[14px] text-error">warning</span>
+<p class="text-on-surface-variant text-[11px] font-medium">Stok: <span class="text-error font-bold">5</span></p>
+</div>
+</div>
+</div>
+<div class="px-4 pb-4">
+<button class="w-full bg-primary text-white py-2 rounded-lg text-sm font-semibold hover:bg-primary-container transition-colors active:scale-95">Add to Order</button>
+</div>
+</div>
+<!-- Product Card 4 -->
+<div class="group bg-surface-container-lowest rounded-xl overflow-hidden hover:shadow-lg transition-all duration-300">
+<div class="relative aspect-square overflow-hidden bg-surface-container">
+<img alt="Product" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="crisp clean photo of sparkling mineral water glass bottles with condensation in a bright airy studio environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDAXxG44P8eZvcZg1eUatAd2odCjH2dDe8c7b7U_mbEEodtMAZ-8AD_9JJ7YPe0i6toV3983U-AXYgTFirn2tq47i7nP1tYvPjBYlRtb-Ze_XmJ-z6F-JYBcECmtQcO9_QvosIkJGs4JFPgttTBnfgou_wv4vQdTdKZW1zK64Sj0btqWiaD3d7iSsQMOIZBT-OnSEI33v2wvLitbDQv9Wt68aOPOgdRH9u1McDSJfJu1wKlLgOfTVwTxPfjUKV7HcYgkRyQVAq4yQw"/>
+<div class="absolute top-2 right-2">
+<span class="bg-tertiary-container text-on-tertiary px-2 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wider">In Stock</span>
+</div>
+</div>
+<div class="p-4">
+<p class="text-outline text-xs font-label uppercase tracking-widest mb-1">Minuman</p>
+<h3 class="text-on-surface font-semibold text-sm line-clamp-2 mb-2 h-10">Mineral Water 600ml Case (24)</h3>
+<div class="flex flex-col gap-1">
+<p class="text-primary font-extrabold text-lg">Rp 48.000</p>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[14px] text-tertiary">inventory_2</span>
+<p class="text-on-surface-variant text-[11px] font-medium">Stok: <span class="text-on-surface font-bold">450</span></p>
+</div>
+</div>
+</div>
+<div class="px-4 pb-4">
+<button class="w-full bg-primary text-white py-2 rounded-lg text-sm font-semibold hover:bg-primary-container transition-colors active:scale-95">Add to Order</button>
+</div>
+</div>
+<!-- Product Card 5 -->
+<div class="group bg-surface-container-lowest rounded-xl overflow-hidden hover:shadow-lg transition-all duration-300">
+<div class="relative aspect-square overflow-hidden bg-surface-container">
+<img alt="Product" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="modern bathroom cleaning products in white and blue bottles arranged on a clean marble surface" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA4pi5_aVWqGzgtMz0KzIJWZEH6-fNJ8hjTKmKWpDGWF29ju1-_4gz3ITpXs8pg9WRjlBSrEDONeuXzvFNSc-m2tFO-dUNG2DipVM-DRfhMCowkyXX9lk4AQTyVZBnWB5enqT6DZk2DvRS8untjycehFZcPnxFLDcJd_DGDmRUsmCRUUZ2t1OVMcBnmVSH6lw0d6PUlBiIREciwDtwNqoRggJk2lR7XWbQ7Jf5g-IT4Z-eN1AeB6HsaRlQxWnvuohtHormhAyiO2hE"/>
+<div class="absolute top-2 right-2">
+<span class="bg-tertiary-container text-on-tertiary px-2 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wider">In Stock</span>
+</div>
+</div>
+<div class="p-4">
+<p class="text-outline text-xs font-label uppercase tracking-widest mb-1">Peralatan Mandi</p>
+<h3 class="text-on-surface font-semibold text-sm line-clamp-2 mb-2 h-10">Anti-Dandruff Shampoo 170ml</h3>
+<div class="flex flex-col gap-1">
+<p class="text-primary font-extrabold text-lg">Rp 22.100</p>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[14px] text-tertiary">inventory_2</span>
+<p class="text-on-surface-variant text-[11px] font-medium">Stok: <span class="text-on-surface font-bold">88</span></p>
+</div>
+</div>
+</div>
+<div class="px-4 pb-4">
+<button class="w-full bg-primary text-white py-2 rounded-lg text-sm font-semibold hover:bg-primary-container transition-colors active:scale-95">Add to Order</button>
+</div>
+</div>
+<!-- Product Card 6 -->
+<div class="group bg-surface-container-lowest rounded-xl overflow-hidden hover:shadow-lg transition-all duration-300">
+<div class="relative aspect-square overflow-hidden bg-surface-container">
+<img alt="Product" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="package of jasmine rice with a textured grain background and traditional decorative branding elements" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCRMvkMfXTLNzAlE0PoLqOwyGl9zl7DxfBuYWzTmSAVjKN8HyOKX2HZiv05CLjTv-ehAEe2NNlqyzv5M_8HmbDSZf43876kiy6-KoEqMk4KqbF84WGLys652IbszjDAotdSis8Zb9bCErRAhNHQx8deiKC6TtNABjaBmiw5oklGBktVPUaUsElOQkC3kWQd3J-2TlbcXzn6uxv0Cxr0MWWqIPWUTyIyw7f8rLt3pQObU4EiwfFuoB1OqybylT9SdSufq9G9JjJJhvA"/>
+<div class="absolute top-2 right-2">
+<span class="bg-tertiary-container text-on-tertiary px-2 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wider">In Stock</span>
+</div>
+</div>
+<div class="p-4">
+<p class="text-outline text-xs font-label uppercase tracking-widest mb-1">Dapur</p>
+<h3 class="text-on-surface font-semibold text-sm line-clamp-2 mb-2 h-10">Jasmine Premium Rice 5kg</h3>
+<div class="flex flex-col gap-1">
+<p class="text-primary font-extrabold text-lg">Rp 69.500</p>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[14px] text-tertiary">inventory_2</span>
+<p class="text-on-surface-variant text-[11px] font-medium">Stok: <span class="text-on-surface font-bold">32</span></p>
+</div>
+</div>
+</div>
+<div class="px-4 pb-4">
+<button class="w-full bg-primary text-white py-2 rounded-lg text-sm font-semibold hover:bg-primary-container transition-colors active:scale-95">Add to Order</button>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 rounded-t-2xl border-t border-[#c2c6d4]/20 bg-white dark:bg-slate-900 shadow-[0_-4px_24px_rgba(25,28,29,0.06)] flex justify-around items-center h-20 px-2 pb-safe">
+<a class="flex flex-col items-center justify-center bg-[#d7e3f8] dark:bg-blue-900/40 text-[#00488d] dark:text-blue-100 rounded-xl px-4 py-1.5 active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">grid_view</span>
+<span class="text-[10px] font-medium uppercase tracking-wider font-inter mt-1">Catalog</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#727783] dark:text-slate-400 px-4 py-1.5 hover:text-[#005FB8] dark:hover:text-blue-300 active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">shopping_bag</span>
+<span class="text-[10px] font-medium uppercase tracking-wider font-inter mt-1">Orders</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#727783] dark:text-slate-400 px-4 py-1.5 hover:text-[#005FB8] dark:hover:text-blue-300 active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">table_rows</span>
+<span class="text-[10px] font-medium uppercase tracking-wider font-inter mt-1">Queue</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#727783] dark:text-slate-400 px-4 py-1.5 hover:text-[#005FB8] dark:hover:text-blue-300 active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="text-[10px] font-medium uppercase tracking-wider font-inter mt-1">Inventory</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#727783] dark:text-slate-400 px-4 py-1.5 hover:text-[#005FB8] dark:hover:text-blue-300 active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="text-[10px] font-medium uppercase tracking-wider font-inter mt-1">Reports</span>
+</a>
+</nav>
+<!-- Floating Action Button (Cart Preview) -->
+<button class="fixed right-6 bottom-24 bg-primary text-white p-4 rounded-full shadow-lg hover:shadow-xl transition-all active:scale-90 flex items-center gap-2 group">
+<span class="material-symbols-outlined">shopping_cart</span>
+<span class="max-w-0 overflow-hidden group-hover:max-w-xs transition-all duration-300 ease-in-out whitespace-nowrap font-semibold">View Cart (3)</span>
+</button>
+</body></html>
